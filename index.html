@@ -1,195 +1,316 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>Профориентация</title>
-<style>
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #eef2ff, #f8fafc);
-    margin: 0;
-    padding: 40px;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя образовательная траектория & ЕНТ | Профориентация</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-h1 {
-    text-align: center;
-    margin-bottom: 30px;
-}
+        body {
+            background: linear-gradient(135deg, #eef2ff 0%, #f9fafc 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            padding: 2rem 1.5rem;
+        }
 
-.container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-}
+        /* контейнер-презентация */
+        .portfolio-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
 
-.card {
-    background: white;
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    transition: 0.3s;
-}
+        /* заголовок страницы как в стиле предыдущего дизайна */
+        .page-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3a5f, #2c5a7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .page-header h1 i {
+            background: none;
+            color: #f39c12;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+        .subhead {
+            text-align: center;
+            color: #4b6a8b;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            border-bottom: 2px solid #e2e8f0;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
 
-.card:hover {
-    transform: translateY(-5px);
-}
+        /* сетка карточек — точный стиль из блока "Моя образовательная траектория & ЕНТ" */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
 
-.title {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
+        /* карточка — как в премиум-стиле предыдущей версии */
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            overflow: hidden;
+            border: 1px solid #eef2ff;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.15);
+            border-color: #cbdff2;
+        }
 
-.block {
-    margin-bottom: 10px;
-}
+        /* шапка карточки с иконкой и заголовком */
+        .card-header {
+            padding: 1.2rem 1.5rem 0.6rem 1.5rem;
+            background: #fefcf5;
+            border-bottom: 2px solid #ffe6c7;
+        }
+        .card-header .title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #1e3a5f;
+        }
+        .card-header .title i {
+            font-size: 1.6rem;
+            color: #f39c12;
+        }
 
-.label {
-    font-size: 13px;
-    color: gray;
-}
+        /* содержимое карточки */
+        .card-content {
+            padding: 1.2rem 1.5rem 1.5rem;
+            flex: 1;
+        }
+        .info-row {
+            margin-bottom: 1rem;
+        }
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: #5b6e8c;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+        .value {
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #0f2b3d;
+        }
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.4rem;
+        }
+        .badge-mini {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        hr {
+            margin: 0.75rem 0;
+            border: 0;
+            height: 1px;
+            background: #e9edf2;
+        }
 
-.value {
-    font-size: 14px;
-}
-</style>
+        /* дополнительный акцент на специальности */
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #5a6e8a;
+            border-top: 1px solid #e0e8f0;
+            padding-top: 2rem;
+        }
+        @media (max-width: 720px) {
+            body {
+                padding: 1rem;
+            }
+            .card-header .title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
 </head>
 <body>
+<div class="portfolio-container">
+    
+    <!-- заголовок в стиле предыдущего дизайна (Моя образовательная траектория & ЕНТ) -->
+    <div class="page-header">
+        <h1><i class="fas fa-graduation-cap"></i> Моя образовательная траектория & ЕНТ</h1>
+        <div class="subhead">Выбор профильных предметов → поступление в ведущие вузы Казахстана</div>
+    </div>
 
-<h1>Выбор профессии и ЕНТ</h1>
+    <!-- сетка со всеми специальностями, точно как в исходном файле, но в улучшенном стиле -->
+    <div class="grid-cards">
+        
+        <!-- Психология -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-brain"></i> Психология</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ (профильные предметы)</span><div class="value">Биология + География / Русский + Литература</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы Казахстана</span><div class="value">СКУ им. М. Козыбаева, КРУ им. А. Байтурсынова, ПГУ им. С. Торайгырова, Кокшетауский университет им. Ш. Уалиханова, ЕНУ им. Л.Н. Гумилёва</div></div>
+            </div>
+        </div>
 
-<div class="container">
+        <!-- Педагогика -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-chalkboard-user"></i> Педагогика</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ профиль</span><div class="value">Русский + Литература / Биология + География</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Ведущие вузы</span><div class="value">СКУ им. М. Козыбаева, КРУ им. А. Байтурсынова, Павлодарский педагогический университет, Кокшетауский университет им. Ш. Уалиханова, ЕНУ</div></div>
+            </div>
+        </div>
 
-<div class="card">
-<div class="title">Психология</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Биология + География / Русский + Литература</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ им. М. Козыбаева, КРУ им. А. Байтурсынова, 
-ПГУ им. С. Торайгырова, Кокшетауский университет им. Ш. Уалиханова, 
-ЕНУ им. Л.Н. Гумилёва
-</div></div>
+        <!-- Дошкольное образование -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-child"></i> Дошкольное образование</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Русский + Литература</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, КРУ, Павлодарский пед. университет, Кокшетауский университет, ЕНУ</div></div>
+            </div>
+        </div>
+
+        <!-- IT / Информатика -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-laptop-code"></i> IT / Информатика</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Математика + Информатика</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Топ вузов</span><div class="value">СКУ, ПГУ им. С. Торайгырова, ЕНУ им. Л.Н. Гумилёва, Astana IT University, КРУ им. А. Байтурсынова</div></div>
+            </div>
+        </div>
+
+        <!-- Экономика -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-chart-line"></i> Экономика</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Математика + География</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Университеты</span><div class="value">СКУ, КРУ, ПГУ, Кокшетауский университет, ЕНУ, Назарбаев Университет</div></div>
+            </div>
+        </div>
+
+        <!-- Юриспруденция -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-gavel"></i> Юриспруденция</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Русский + История</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, КРУ, ПГУ, ЕНУ, КазГЮУ (Астана)</div></div>
+            </div>
+        </div>
+
+        <!-- Биология / Медицина -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-dna"></i> Биология / Медицина</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Биология + Химия</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, ПГУ, КРУ, Кокшетауский университет, ЕНУ, Назарбаев Университет</div></div>
+            </div>
+        </div>
+
+        <!-- Физика / Математика -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-square-root-variable"></i> Физика / Математика</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Физика + Математика</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, ПГУ, КРУ, Кокшетауский университет, ЕНУ</div></div>
+            </div>
+        </div>
+
+        <!-- Туризм -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-plane"></i> Туризм</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Русский + Иностранный</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, Кокшетауский университет, ПГУ, КРУ, ЕНУ</div></div>
+            </div>
+        </div>
+
+        <!-- Инженерия / Техника / Строительство -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-hard-hat"></i> Инженерия / Строительство</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Математика + Физика</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Университеты</span><div class="value">СКУ, КРУ, ПГУ, Кокшетауский университет, ЕНУ</div></div>
+            </div>
+        </div>
+
+        <!-- Дизайн / Искусство -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-palette"></i> Дизайн / Искусство</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Русский + Иностранный + творческий экзамен</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, Кокшетауский университет, ПГУ, КРУ, Казахский национальный университет искусств</div></div>
+            </div>
+        </div>
+
+        <!-- Экология / География -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-leaf"></i> Экология / География</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Биология + География</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, ПГУ, КРУ, Кокшетауский университет, ЕНУ, Назарбаев Университет</div></div>
+            </div>
+        </div>
+
+        <!-- История -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-landmark"></i> История</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">История + Русский</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Вузы</span><div class="value">СКУ, КРУ, ПГУ, Кокшетауский университет, ЕНУ</div></div>
+            </div>
+        </div>
+
+        <!-- Филология / Перевод -->
+        <div class="card">
+            <div class="card-header"><div class="title"><i class="fas fa-language"></i> Филология / Перевод</div></div>
+            <div class="card-content">
+                <div class="info-row"><span class="label"><i class="fas fa-pen-fancy"></i> ЕНТ</span><div class="value">Русский + Иностранный</div></div>
+                <div class="info-row"><span class="label"><i class="fas fa-university"></i> Рекомендуемые вузы</span><div class="value">СКУ, КРУ, ПГУ, Кокшетауский университет, ЕНУ, Назарбаев Университет</div></div>
+            </div>
+        </div>
+
+    </div> <!-- конец сетки карточек -->
+
+    <!-- небольшая сноска: дополнительная мотивация -->
+    <div class="footer-note">
+        <i class="fas fa-lightbulb"></i> Выбор профильных предметов ЕНТ определяет твою будущую специальность. <br>
+        Изучай направления, сравнивай проходные баллы и строй свою образовательную траекторию уже сегодня!
+    </div>
 </div>
-
-<div class="card">
-<div class="title">Педагогика</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Русский + Литература / Биология + География</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ им. М. Козыбаева, КРУ им. А. Байтурсынова, 
-Павлодарский педагогический университет, 
-Кокшетауский университет им. Ш. Уалиханова, ЕНУ
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Дошкольное образование</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Русский + Литература</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, КРУ, Павлодарский пед. университет, 
-Кокшетауский университет, ЕНУ
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">IT / Информатика</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Математика + Информатика</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, ПГУ им. С. Торайгырова, 
-ЕНУ им. Л.Н. Гумилёва, Astana IT University, 
-КРУ им. А. Байтурсынова
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Экономика</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Математика + География</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, КРУ, ПГУ, Кокшетауский университет, 
-ЕНУ, Назарбаев Университет
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Юриспруденция</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Русский + История</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, КРУ, ПГУ, ЕНУ, 
-КазГЮУ (Астана)
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Биология</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Биология + Химия</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, ПГУ, КРУ, Кокшетауский университет, 
-ЕНУ, Назарбаев Университет
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Физика / Математика</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Физика + Математика</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, ПГУ, КРУ, Кокшетауский университет, 
-ЕНУ
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Туризм</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Русский + Иностранный</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, Кокшетауский университет, ПГУ, 
-КРУ, ЕНУ
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Инженерия / Техника / Строительство</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Математика + Физика</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, КРУ, ПГУ, Кокшетауский университет, 
-ЕНУ
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Дизайн / Искусство</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Русский + Иностранный</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, Кокшетауский университет, ПГУ, 
-КРУ, Казахский национальный университет искусств
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Экология / География</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Биология + География</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, ПГУ, КРУ, Кокшетауский университет, 
-ЕНУ, Назарбаев Университет
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">История</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">История + Русский</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, КРУ, ПГУ, Кокшетауский университет, 
-ЕНУ
-</div></div>
-</div>
-
-<div class="card">
-<div class="title">Филология / Перевод</div>
-<div class="block"><div class="label">ЕНТ:</div><div class="value">Русский + Иностранный</div></div>
-<div class="block"><div class="label">Вузы:</div><div class="value">
-СКУ, КРУ, ПГУ, Кокшетауский университет, 
-ЕНУ, Назарбаев Университет
-</div></div>
-</div>
-
-</div>
-
 </body>
 </html>
